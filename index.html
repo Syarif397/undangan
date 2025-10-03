@@ -13,10 +13,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Sacramento&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
     rel="stylesheet">
 
-    <!-- simplyCountdown -->
-    <link rel="stylesheet" href="countdown/default.min.css" />
-    <script src="countdown/simplyCountdown.umd.js"></script>
-
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
@@ -31,8 +27,26 @@
         <h4>Kepada <span>Bapak/Ibu/Saudara/i, </span></h4>
         <h1>Syaripudin & Istiqomah</h1>
         <p>Akan melangsungkan akad pernikahan dalam:</p>
-      <div class="simply-countdown"></div>
+    
+        <div class="box">
+          <div class="numbers" id="countDownDays">00</div>
+          <div class="text">HARI</div>
+        </div>
+        <div class="box">
+          <div class="numbers" id="countDownHours">00</div>
+          <div class="text">JAM</div>
+        </div>
+        <div class="box">
+          <div class="numbers" id="countDownMinutes">00</div>
+          <div class="text">MENIT</div>
+        </div>
+        <div class="box">
+          <div class="numbers" id="countDownSeconds">00</div>
+        <div class="text">DETIK</div>
+        </div>
+        <div>
         <a href="#home" class="btn btn-lg mt-4" onClick="enableScroll()">Lihat Undangan</a>
+        </div>
       </main>
     </section>
 
@@ -66,7 +80,7 @@
             <div class="row justify-content-center">
                 <div class="col-md-8 text-center">
                     <h2>Akad Nikah</h2>
-                    <h3>Diselenggarakan pada 9 Oktober 2025 di Kel. Tua Tunu, Pangkalpinang</h3>
+                    <h3>Diselenggarakan pada hari Kamis, 9 Oktober 2025 di Kel. Tua Tunu, Kec. Gerunggang, Kota Pangkalpinang</h3>
                     <p>Oleh karena itu, kami bermaksud untuk mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara pernikahan kami.</p>
                 </div>
             </div>
@@ -168,7 +182,7 @@
               <p>Isilah form di bawah ini untuk melakukan konfirmasi kehadiran!</p>
             </div>
           </div>
-          <form class="row row-cols-md-auto g-3 align-items-center justify-content-center" method="POST" action="https://script.google.com/macros/s/AKfycbxKSx_8F0VDMJBM8ez2_REx7ulTLWsSriLyRNjkY_65AkFp6RnfHjTxVGIl79OT1C5ysw/exec" id="my-form">
+          <form class="row row-cols-md-auto g-3 align-items-center justify-content-center" method="POST" action="https://script.google.com/macros/s/AKfycbw3m17r12b4MvLCf99RT99W136W1hnrMTsYozqz_8if4R83YJi8Hbh0ba30dtKM8s9KCQ/exec" id="my-form">
             <div class="col-12">
               <div class="mb-3">
                 <label for="nama" class="form-label">Nama</label>
@@ -270,24 +284,43 @@
       </div>
 
       <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-    
-      <script>
-      simplyCountdown('.simply-countdown', {
-      year: 2025, // Target year (required)
-      month: 10, // Target month [1-12] (required)
-      day: 9, // Target day [1-31] (required)
-      hours: 9, // Target hour [0-23], default: 0
-      minutes: 0, // Target minute [0-59], default: 0
-      seconds: 0, // Target second [0-59], default: 0
-      words: { // Custom labels, with lambda for plurals
-          days: { root: 'hari', lambda: (root, n) => n > 1 ? root + '' : root },
-          hours: { root: 'jam', lambda: (root, n) => n > 1 ? root + '' : root },
-          minutes: { root: 'menit', lambda: (root, n) => n > 1 ? root + '' : root },
-          seconds: { root: 'detik', lambda: (root, n) => n > 1 ? root + '' : root }
-      },
-      });
-  
-      </script>
+      
+      <script type="text/javascript">
+        var counter = {};
+        window.addEventListener("load", function () {
+          
+          counter.end = Date.UTC(2025, 10, 9, 9, 0, 0);
+          counter.day = document.getElementById("countDownDays");
+          counter.hr = document.getElementById("countDownHours");
+          counter.min = document.getElementById("countDownMinutes");
+          counter.sec = document.getElementById("countDownSeconds");
+          counter.end = Math.floor(counter.end / 1000);
+          counter.remain = counter.end - Math.floor(Date.now() / 1000);
+        
+          if (counter.remain > 0) {
+            counter.ticker = setInterval(function(){
+            counter.remain--;
+              if (counter.remain <= 0) { 
+                clearInterval(counter.ticker); 
+                counter.remain = 0;
+              }
+        
+              var secs = counter.remain;
+              var days = Math.floor(secs / 86400); 
+              secs -= days * 86400;
+              var hours = Math.floor(secs / 3600); 
+              secs -= hours * 3600;
+              var mins  = Math.floor(secs / 60); 
+              secs -= mins * 60;
+        
+              counter.day.innerHTML = days;
+              counter.hr.innerHTML = hours;
+              counter.min.innerHTML = mins;
+              counter.sec.innerHTML = secs;
+            }, 1000);
+          }
+        });
+        </script>
   
       <script>
         const stickytop = document.querySelector('.sticky-top');

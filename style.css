@@ -34,12 +34,27 @@ body {
 .hero h1 {
     font-family: "Sacramento", cursive;
     font-size: 6rem;
+    color: #f14e95;
 }
 .hero h4 {
     font-size: 1.6rem;
 }
 .hero p {
     font-size: 1.4rem;
+}
+.hero .box {
+    display: inline-block;
+    padding: 2rem;
+    margin: 2rem;
+}
+.hero .numbers {
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--pink);
+}
+.hero .text {
+    margin-top: 4rem;
+    color: var(--pink);
 }
 .hero a {
     color: var(--pink);
