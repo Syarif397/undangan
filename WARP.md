@@ -4,131 +4,114 @@ This file provides guidance to WARP (warp.dev) when working with code in this re
 
 ## Project Overview
 
-This is a wedding invitation website for Syaripudin & Istiqomah's wedding. It's a static HTML website with interactive features including a countdown timer, RSVP form, and background music. The site is designed in Indonesian language with Islamic wedding elements.
+This is "Saqo Wedding" - a static wedding invitation website for Syaripudin & Istiqomah's wedding on October 9, 2025. The site is built with vanilla HTML, CSS, and JavaScript using Bootstrap 5 for styling and responsiveness.
 
-## Technology Stack
+## Architecture
 
-- **Frontend**: Pure HTML5, CSS3, and vanilla JavaScript
-- **Styling**: Bootstrap 5.3.8 with custom CSS
-- **Fonts**: Google Fonts (Amiri, Sacramento, Work Sans)
-- **Icons**: Bootstrap Icons
-- **Third-party Libraries**:
-  - simplyCountdown for countdown timer
-  - Disqus for comments
-- **Form Handling**: Google Apps Script for RSVP submissions
+### Core Structure
+- **Frontend**: Single-page application using vanilla HTML/CSS/JS
+- **Styling Framework**: Bootstrap 5.3.8 with custom CSS variables and media queries
+- **External Dependencies**: 
+  - Bootstrap Icons for iconography
+  - Google Fonts (Amiri, Sacramento, Work Sans) for typography
+  - simplyCountdown library for countdown functionality
+  - Disqus for comment system
+
+### Key Components
+
+**Main Sections**:
+- Hero section with countdown timer and invitation opener
+- Navigation with sticky navbar and off-canvas mobile menu
+- Home section with couple introduction and photos
+- Religious sections (Quranic verse and Hadith)
+- Event information with Google Maps integration
+- RSVP form with Google Apps Script backend
+- Gift/donation information with bank details
+- Audio player with wedding nasheed
+
+**Custom JavaScript Features**:
+- Scroll control (disabled until invitation is opened)
+- Background audio management with play/pause controls  
+- RSVP form submission to Google Sheets via Google Apps Script
+- URL parameter parsing for personalized invitations (name and pronoun)
+- Bootstrap integration for responsive navbar and modals
+
+### File Organization
+```
+├── index.html              # Main HTML file
+├── style.css              # Custom styles and responsive design
+├── Countdown/             # Countdown library assets
+│   ├── default.min.css    # Countdown styling
+│   └── simplyCountdown.umd.js
+├── img/                   # Wedding photos and background images
+├── audio/                 # Wedding nasheed audio files
+└── .vscode/               # VS Code launch configuration
+```
 
 ## Development Commands
 
-Since this is a static website, there are no build commands or package managers involved. Development workflow is straightforward:
-
-### Running Locally
+### Local Development
 ```bash
-# Open the website in default browser (macOS)
-open index.html
+# Open in default browser (macOS)
+open "index.html"
 
-# Or serve with Python's built-in server for better development experience
+# Or start a simple HTTP server (recommended for full functionality)
 python3 -m http.server 8000
 # Then visit http://localhost:8000
+
+# Alternative with Node.js
+npx serve .
 ```
 
-### VSCode Launch Configuration
-The project includes a `.vscode/launch.json` file configured to launch `index.html` directly in Chrome for debugging.
+### Testing RSVP Integration
+The RSVP form submits to a Google Apps Script endpoint. When testing:
+- Form submissions will trigger real backend calls
+- Check browser console for submission status
+- Test with various input combinations (1-5 guests, attend/not attend)
 
-## Project Structure
+### Audio Testing
+- Audio autoplay may be blocked by browser policies
+- Test audio controls functionality across different browsers
+- Verify audio file paths are correct and files are accessible
 
-```
-├── index.html          # Main HTML file containing all sections
-├── style.css           # Custom styling and responsive design
-├── Countdown/          # Countdown timer library files
-│   ├── default.min.css
-│   └── simplyCountdown.umd.js
-├── img/                # Images and background assets
-│   ├── Syarif.jpeg     # Groom photo
-│   ├── Isti.jpeg       # Bride photo
-│   ├── bg-prewed.png   # Hero section background
-│   ├── bg prwd1.png    # Home section background
-│   ├── bg-alquran.jpg  # Quranic verse section background
-│   └── bg-alhadits.jpg # Hadith section background
-├── audio/              # Wedding music files
-│   ├── Wedding Nasheed.mp3  # Main background music
-│   └── Maher Zain - Baraka Allahu Lakuma.mp3
-└── .vscode/           # VSCode configuration
-    └── launch.json    # Debug configuration for Chrome
-```
+## Key Development Considerations
 
-## Code Architecture
+### Responsive Design
+- Mobile-first approach with Bootstrap grid system
+- Custom breakpoints at 922px (laptop), 768px (tablet), 576px (mobile)
+- Font scaling using `html { font-size: %}` for different screen sizes
+- Countdown timer padding adjusts per breakpoint
 
-### Single Page Application Structure
-The website is built as a single-page application using HTML sections:
+### Personalization Features
+- URL parameters `n` (name) and `p` (pronoun) for personalized invitations
+- Default fallback: "Bapak/Ibu/Saudara/i" if no parameters provided
+- Name automatically populates RSVP form field
 
-1. **Hero Section** (`#hero`): Landing page with countdown timer and invitation opener
-2. **Navigation** (`.mynavbar`): Sticky Bootstrap navbar with offcanvas mobile menu
-3. **Home Section** (`#home`): Introduction and couple photos
-4. **Ayat Section** (`#ayat`): Quranic verse about marriage (QS. Ar-Rum: 21)
-5. **Hadits Section** (`#hadits`): Islamic hadith about marriage
-6. **Info Section** (`#info`): Wedding ceremony details and location
-7. **RSVP Section** (`#rsvp`): Guest confirmation form with Disqus comments
-8. **Gifts Section** (`#gifts`): Bank account details for wedding gifts
-9. **Footer**: Copyright and credits
+### Performance Optimizations  
+- Local hosting of countdown library (not CDN)
+- Compressed/optimized background images
+- CSS custom properties for consistent theming
+- Minimal external dependencies
 
-### Key JavaScript Functionality
+### Browser Compatibility
+- Bootstrap 5 requires modern browsers (IE11+ support dropped)
+- Audio autoplay requires user interaction on most browsers
+- CSS Grid and Flexbox used extensively
 
-#### Scroll Management
-- `disableScroll()`: Prevents scrolling on initial load (hero section)
-- `enableScroll()`: Enables smooth scrolling and starts background music
+## External Integrations
 
-#### Audio Controls
-- Auto-playing background music with volume controls
-- Interactive audio icon for play/pause functionality
-- Music starts when user clicks "Lihat Undangan" button
+### Google Apps Script (RSVP)
+- Endpoint: `https://script.google.com/macros/s/AKfycbxKSx_8F0VDMJBM8ez2_REx7ulTLWsSriLyRNjkY_65AkFp6RnfHjTxVGIl79OT1C5ysw/exec`
+- Handles form submissions and likely stores in Google Sheets
+- Returns success/error responses for user feedback
 
-#### Dynamic Content
-- URL parameters for personalized invitations (`?n=name&p=pronoun`)
-- Automatic name pre-filling in RSVP form
+### Disqus Comments
+- Site identifier: `saqo-wedding.disqus.com`
+- Embedded in RSVP section for guest messages
 
-#### Form Handling
-- RSVP form submits to Google Apps Script endpoint
-- Client-side validation and success/error feedback
+### Google Maps
+- Direct link integration for venue location
+- Target: `https://maps.app.goo.gl/PCC7Yvmx8jqJHTn36`
 
-### CSS Architecture
-
-#### CSS Variables
-```css
-:root {
-    --pink: #f14e95;    /* Primary brand color */
-    --bg: #0a0a0a;      /* Dark background */
-    --shadow: 0 2px 2px rgb(0 0 0 / 0.5);  /* Consistent shadow */
-}
-```
-
-#### Responsive Design
-- Bootstrap grid system with custom media queries
-- Mobile-first approach with offcanvas navigation
-- Background images with proper positioning for various screen sizes
-
-#### Typography Hierarchy
-- **Sacramento**: Script font for headings and decorative text
-- **Amiri**: Arabic-style serif for religious content
-- **Work Sans**: Clean sans-serif for body text
-
-## Development Notes
-
-### Personalized Invitations
-The site supports personalized invitations via URL parameters:
-- `?n=GuestName` - Guest's name
-- `?p=Pronoun` - Appropriate pronoun (default: "Bapak/Ibu/Saudara/i")
-
-### Form Integration
-RSVP submissions are handled by Google Apps Script. The endpoint URL is:
-`https://script.google.com/macros/s/AKfycbxKSx_8F0VDMJBM8ez2_REx7ulTLWsSriLyRNjkY_65AkFp6RnfHjTxVGIl79OT1C5ysw/exec`
-
-### Audio Considerations
-- Background music auto-plays but requires user interaction due to browser policies
-- Audio files are in MP3 format for broad compatibility
-- Volume is set to 10% to avoid being intrusive
-
-### Countdown Timer Configuration
-The countdown targets October 9, 2025, 9:00 AM (wedding ceremony time) with Indonesian language labels.
-
-### Comments System
-Uses Disqus with site shortname "saqo-wedding" for guest comments and wishes.
+## VS Code Configuration
+The project includes a launch configuration for opening index.html directly in Chrome for debugging.
